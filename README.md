@@ -2,6 +2,8 @@
 
 [English](#english) · [Français](#français) · [中文](#中文) · [Русский](#русский)
 
+<img src="docs/marie-jean-kevin-emma.png" width="820" alt="Births per year in France from 1900 to 2025 for Marie, Jean, Kevin and Emma, drawn from data/prenoms_par_annee.csv: Marie falls from 52 000 in 1901, Jean peaks at 53 000 in 1946, Kevin peaks around 13 000 in 1991, Emma reaches about 7 000 in the 2000s">
+
 ## Français
 Naissances par prénom en France de 1900 à 2025, en CSV prêts à l'emploi. Explore chaque prénom sur [tonprenom.pierref.eu](https://tonprenom.pierref.eu) (courbe, carte par département, prénoms proches).
 
