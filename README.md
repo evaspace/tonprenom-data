@@ -13,10 +13,24 @@ Naissances par prénom en France de 1900 à 2025, en CSV prêts à l'emploi. Exp
 | `data/prenoms_par_annee.csv` | Naissances par année (1900-2025) et par sexe, pour les prénoms d'au moins 100 naissances. |
 
 API JSON gratuite, sans clé : `https://tonprenom.pierref.eu/data/n/<prenom>.json` (par exemple `louis`), environ 1 requête par seconde.
-Régénérer : `python3 export.py`.
+Régénérer depuis les JSON du site : `python3 export.py DOSSIER`.
 
 ## English
-Births per first name in France, 1900-2025, as ready-to-use CSV. Browse every name on [tonprenom.pierref.eu](https://tonprenom.pierref.eu). Free JSON API, no key: `https://tonprenom.pierref.eu/data/n/<name>.json`.
+Births per first name in France, 1900-2025, as ready-to-use CSV. Nothing to install, the files load from their address:
+
+```python
+import pandas as pd
+base = "https://raw.githubusercontent.com/evaspace/tonprenom-data/HEAD/data/"
+names = pd.read_csv(base + "prenoms_par_annee.csv", keep_default_na=False)
+names[names.prenom == "EMMA"]
+```
+
+| File | Content |
+|---|---|
+| `data/prenoms_totaux.csv` | 43,449 names. `prenom`: name, `naissances_depuis_1900`: births since 1900, `part_garcons`: share of boys (0 = only girls, 1 = only boys). |
+| `data/prenoms_par_annee.csv` | Names with at least 100 births. `prenom`: name, `sexe`: M or F, then one column of births per year, 1900 to 2025. |
+
+Browse every name on [tonprenom.pierref.eu](https://tonprenom.pierref.eu). Free JSON API, no key: `https://tonprenom.pierref.eu/data/n/<name>.json`.
 
 ## 中文
 1900 至 2025 年法国每个名字的出生人数，CSV 格式，可直接使用。在 [tonprenom.pierref.eu](https://tonprenom.pierref.eu) 查看每个名字的统计。免费 JSON API，无需密钥：`https://tonprenom.pierref.eu/data/n/<名字>.json`。

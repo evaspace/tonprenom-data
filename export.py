@@ -1,11 +1,13 @@
 """Export tonprenom JSON (built from INSEE fichier des prénoms 2025) to CSV.
-Usage: python3 export.py [/opt/pierref/tonprenom/site/data]  -> data/*.csv"""
+Usage: python3 export.py FOLDER_WITH_THE_JSON_FILES  -> data/*.csv"""
 import csv
 import json
 import sys
 from pathlib import Path
 
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "/opt/pierref/tonprenom/site/data")
+if len(sys.argv) != 2:
+    sys.exit(__doc__)
+SRC = Path(sys.argv[1])
 Y0, Y1 = 1900, 2025
 out = Path(__file__).parent / "data"
 out.mkdir(exist_ok=True)
